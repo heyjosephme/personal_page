@@ -12,7 +12,7 @@ export const aboutSections: Record<
 		{
 			title: "Technical Focus",
 			badge: "Skills",
-			text: "Freelance forward deployed engineer and full-stack developer specializing in Ruby and TypeScript. Experienced in Ruby on Rails with Hotwire, React, and React Native.",
+			text: "Freelance full-stack developer working mostly in TypeScript, with React, React Native, and Supabase. Ruby on Rails is still in my toolbox, too.",
 		},
 		{
 			title: "Current Chapter",
@@ -34,7 +34,7 @@ export const aboutSections: Record<
 		{
 			title: "技術分野",
 			badge: "スキル",
-			text: "RubyとTypeScriptを中心に活動するフリーランスのフォワードデプロイドエンジニア・フルスタック開発者です。Ruby on RailsとHotwire、React、React Nativeを使った開発に取り組んでいます。",
+			text: "TypeScriptを中心に活動するフリーランスのフルスタック開発者です。React、React Native、Supabaseを使って開発しており、Ruby on Railsも引き続き使っています。",
 		},
 		{
 			title: "いま取り組んでいること",
@@ -56,7 +56,7 @@ export const aboutSections: Record<
 		{
 			title: "技术方向",
 			badge: "技能",
-			text: "我是一名自由职业前沿部署工程师与全栈开发者，专注于 Ruby 和 TypeScript 生态，使用 Ruby on Rails、Hotwire、React 和 React Native 构建应用。",
+			text: "我是一名自由职业全栈开发者，以 TypeScript 为主，使用 React、React Native 和 Supabase 构建应用，Ruby on Rails 也仍在我的工具箱里。",
 		},
 		{
 			title: "当前阶段",
