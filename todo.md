@@ -1,9 +1,9 @@
 # Personal Website Todo
 
 ## TODO
-- [ ] update favicon
-- [ ] add comment system Giscus
-- [ ] ChangeLog
+- [x] update favicon
+- [x] add comment system Giscus
+- [x] ChangeLog
 
 ## UI
 - [ ] bullet point(does not allign with text)
@@ -56,7 +56,7 @@
 
 ## ⚡ Quick Wins
 
-- [ ] Fix TODOs in Hero.tsx (animation scope, button URLs)
+- [x] Fix TODOs in Hero.tsx (animation scope, button URLs)
 - [ ] Add actual GitHub/project links
 - [x] Update meta descriptions for SEO
 - [ ] Add newsletter signup (optional)
@@ -70,7 +70,7 @@
 - [x] Add analytics (privacy-focused) - Cloudflare Web Analytics
 - [ ] Remove TypeScript 'as' keyword usage (anti-pattern)
 - [ ] Refine Biome config for stricter code quality
-- [ ] Add view counter with Cloudflare KV
+- [x] Add view counter with Cloudflare KV
 
 ## 📊 Content Ideas Bank
 
