@@ -35,7 +35,7 @@ A living document of the tools, software, and hardware that power my daily work.
 
 **Containers & Deployment**
 - Docker + Colima (lightweight Docker runtime)
-- Kamal for Rails deployment (Rails ecosystem)
+- Kamal for Rails apps
 - Cloudflare Workers for this site
 
 **Database**
