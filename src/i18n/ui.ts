@@ -14,6 +14,7 @@ const en = {
 	heroWork: "FDE at work. Indie hacker after hours.",
 	heroLocation: "Based in Tokyo.",
 	readBlog: "Read the Blog",
+	heroNow: "What I'm Doing Now",
 	aboutMe: "About Me",
 	siteTitle: "Joseph Ju — Freelance FDE & Full-Stack Developer in Tokyo",
 	siteDescription:
@@ -83,6 +84,7 @@ const ja: Dictionary = {
 	heroWork: "仕事はFDE。仕事のあとは個人開発。",
 	heroLocation: "東京を拠点に活動しています。",
 	readBlog: "ブログを読む",
+	heroNow: "近況を見る",
 	aboutMe: "自己紹介",
 	siteTitle: "Joseph Ju — 東京のフリーランスFDE・フルスタック開発者",
 	siteDescription:
@@ -150,6 +152,7 @@ const zh: Dictionary = {
 	heroWork: "工作时是 FDE，工作之余做独立开发。",
 	heroLocation: "现居东京。",
 	readBlog: "阅读博客",
+	heroNow: "查看近况",
 	aboutMe: "关于我",
 	siteTitle: "Joseph Ju — 东京自由职业 FDE 与全栈开发者",
 	siteDescription:

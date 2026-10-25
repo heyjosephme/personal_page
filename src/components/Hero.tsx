@@ -1,12 +1,22 @@
+import { type Locale, localePath } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
-import { localePath, type Locale } from "@/i18n/config";
+
 interface HeroProps {
 	showAnimation?: boolean;
 	locale?: Locale;
+	hasPosts?: boolean;
 }
 
-const Hero = ({ showAnimation = true, locale = "en" }: HeroProps) => {
+const Hero = ({
+	showAnimation = true,
+	locale = "en",
+	hasPosts = true,
+}: HeroProps) => {
 	const t = ui[locale];
+	// Until a post is published in this language, lead with /now instead of an empty blog.
+	const primary = hasPosts
+		? { href: localePath(locale, "blog"), label: t.readBlog }
+		: { href: localePath(locale, "now"), label: t.heroNow };
 	return (
 		<div className={showAnimation ? "animate-fade-in-up" : ""}>
 			<h1 className="mb-6 text-5xl font-extrabold leading-tight tracking-tight text-foreground md:text-7xl">
@@ -23,10 +33,10 @@ const Hero = ({ showAnimation = true, locale = "en" }: HeroProps) => {
 
 			<div className="flex items-center justify-center gap-3 text-lg">
 				<a
-					href={localePath(locale, "blog")}
+					href={primary.href}
 					className="text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
 				>
-					{t.readBlog}
+					{primary.label}
 				</a>
 				<span aria-hidden="true" className="text-muted-foreground">
 					·
