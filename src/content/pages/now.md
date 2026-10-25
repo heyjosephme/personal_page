@@ -1,6 +1,6 @@
 ---
 title: "What I'm up to now"
-lastUpdated: 2026-07-02T00:00:00Z
+lastUpdated: 2026-10-25T00:00:00Z
 description: "What Joseph is currently working on and focused on"
 ---
 
@@ -12,20 +12,17 @@ Based in **Tokyo, Japan**, working remotely and exploring the local dev communit
 
 ## 💻 Currently Building
 
-**Koe** - An AI voice mobile app. Building with React Native (Expo) + Rails API.
-
-**Keio Tsushin** - A deadline and credit management system for Keio University distance learning students. Built with Rails 8 and Phlex (Ruby-based view components). Live at keiotsushin.heyjoseph.me!
+**Koe** - An AI voice mobile app. Building with React Native (Expo) + Supabase (BaaS).
 
 ## 🌱 Learning
 
-- **Rails 8 + Hotwire** - Diving deep into Turbo and Stimulus for building reactive applications without heavy JavaScript
-- **Phlex** - Exploring Ruby-based view components as an alternative to ERB templates
-- **Kamal** - Docker-based deployment orchestration for Rails apps
+- **Keio Tsushin** - Pursuing a bachelor's degree through Keio University's distance learning program
+- **TypeScript monorepos** - Organizing apps and shared packages in a single TypeScript codebase
 - **React Native** - Developing mobile apps
 
 ## 📚 Reading & Watching
 
-- Technical deep-dives on Rails internals
+- Books of all kinds: novels, economics, and more
 - Anime and manga that inspire my coding approach
 - Tokyo dev meetup content
 
@@ -34,7 +31,7 @@ Based in **Tokyo, Japan**, working remotely and exploring the local dev communit
 Building side-projects for personal use and MVPs with partners. Documenting my journey through blog posts about:
 
 - Lessons from the Tokyo dev scene
-- Full-stack development with Rails and React
+- Full-stack development with TypeScript and React
 
 ---
 
