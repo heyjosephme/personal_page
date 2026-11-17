@@ -8,7 +8,7 @@ Personal portfolio and blog built with Astro 7, React 19, and TailwindCSS 4. Dep
 - **React 19** with TailwindCSS 4 and shadcn/ui
 - **Cloudflare Workers** with static assets for deployment
 - **Biome** for linting and formatting
-- **Content collections** for blog, books, and pages
+- **Content collections** for blog and pages
 
 ## Commands
 
@@ -28,7 +28,7 @@ Personal portfolio and blog built with Astro 7, React 19, and TailwindCSS 4. Dep
 src/
 ├── components/        # React components
 │   └── ui/           # shadcn/ui components
-├── content/          # Content collections (blog, books, pages)
+├── content/          # Content collections (blog, pages)
 ├── data/             # Shared data (projects)
 ├── layouts/          # Astro layout templates
 ├── lib/              # Utilities and blog helpers

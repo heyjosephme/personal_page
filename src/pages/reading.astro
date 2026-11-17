@@ -1,44 +1,30 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import { getCollection } from "astro:content";
+import { Book } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import StructuredData from "@/components/StructuredData.astro";
-import { Badge } from "@/components/ui/badge";
-import { Book, Star } from "lucide-react";
 import { features } from "@/config/features";
+import Layout from "@/layouts/Layout.astro";
+import { NEODB_BASE } from "@/lib/neodb";
+import { getReadingList } from "@/lib/reading-list";
 
 if (!features.reading) return Astro.redirect("/");
 
-const allBooksRaw = await getCollection("books");
-// Filter out drafts in production, show all in dev
-const allBooks = import.meta.env.DEV
-  ? allBooksRaw
-  : allBooksRaw.filter((book) => !book.data.draft);
+const { list, configured } = await getReadingList();
+const reading = list?.reading ?? [];
+const completed = list?.completed ?? [];
+const wantToRead = list?.wantToRead ?? [];
+const isEmpty = reading.length + completed.length + wantToRead.length === 0;
 
-// Group books by status
-const currentlyReading = allBooks.filter((book) => book.data.status === "reading");
-const completed = allBooks
-  .filter((book) => book.data.status === "completed")
-  .sort((a, b) => {
-    // Sort by dateFinished descending
-    const dateA = a.data.dateFinished?.getTime() || 0;
-    const dateB = b.data.dateFinished?.getTime() || 0;
-    return dateB - dateA;
-  });
-const wantToRead = allBooks.filter((book) => book.data.status === "want-to-read");
-
-// Helper to render star rating
-function renderStars(rating: number | undefined) {
+function renderStars(rating: number | null) {
   if (!rating) return null;
   return "★".repeat(rating) + "☆".repeat(5 - rating);
 }
 
-// Helper to format date
-function formatDate(date: Date | undefined) {
-  if (!date) return null;
-  return date.toLocaleDateString("en-US", {
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
+    timeZone: "UTC",
   });
 }
 ---
@@ -57,43 +43,42 @@ function formatDate(date: Date | undefined) {
         Reading List
       </h1>
       <p class="text-muted-foreground text-lg">
-        Books that have shaped my thinking about software, life, and everything in between.
+        Books I'm reading, have read, and want to read, tracked on{" "}
+        <a href={NEODB_BASE} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-foreground">NeoDB</a>.
       </p>
     </div>
 
     {/* Currently Reading */}
-    {currentlyReading.length > 0 && (
+    {reading.length > 0 && (
       <section class="mb-16">
         <h2 class="text-2xl font-semibold mb-6 flex items-center gap-2">
           <span class="inline-block w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
           Currently Reading
         </h2>
         <div class="grid gap-6 md:grid-cols-2">
-          {currentlyReading.map((book) => (
+          {reading.map((book) => (
             <a
-              href={`/reading/${book.id}`}
+              href={book.url}
+              target="_blank"
+              rel="noopener noreferrer"
               class="group flex gap-4 p-4 rounded-xl border bg-card hover:shadow-lg transition-all hover:border-primary/50"
             >
-              {book.data.coverImage && (
+              {book.cover && (
                 <img
-                  src={book.data.coverImage}
-                  alt={`Cover of ${book.data.title}`}
+                  src={book.cover}
+                  alt={`Cover of ${book.title}`}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
                   class="w-20 h-28 object-cover rounded-md shadow-md group-hover:shadow-lg transition-shadow"
                 />
               )}
               <div class="flex-1 min-w-0">
                 <h3 class="font-semibold text-lg group-hover:text-primary transition-colors line-clamp-2">
-                  {book.data.title}
+                  {book.title}
                 </h3>
-                <p class="text-muted-foreground text-sm">{book.data.author}</p>
-                {book.data.tags.length > 0 && (
-                  <div class="flex flex-wrap gap-1 mt-2">
-                    {book.data.tags.slice(0, 3).map((tag) => (
-                      <Badge variant="secondary" className="text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
+                <p class="text-muted-foreground text-sm">{book.authors.join(", ")}</p>
+                {book.comment && (
+                  <p class="text-sm mt-2 line-clamp-3">{book.comment}</p>
                 )}
               </div>
             </a>
@@ -111,33 +96,32 @@ function formatDate(date: Date | undefined) {
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {completed.map((book) => (
             <a
-              href={`/reading/${book.id}`}
-              class="group flex flex-col p-4 rounded-xl border bg-card hover:shadow-lg transition-all hover:border-primary/50"
+              href={book.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex gap-4 p-4 rounded-xl border bg-card hover:shadow-lg transition-all hover:border-primary/50"
             >
-              {book.data.coverImage && (
+              {book.cover && (
                 <img
-                  src={book.data.coverImage}
-                  alt={`Cover of ${book.data.title}`}
-                  class="w-full h-48 object-cover rounded-md shadow-md group-hover:shadow-lg transition-shadow mb-4"
+                  src={book.cover}
+                  alt={`Cover of ${book.title}`}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="w-16 h-24 object-cover rounded-md shadow-md group-hover:shadow-lg transition-shadow"
                 />
               )}
-              <div class="flex-1">
+              <div class="flex-1 min-w-0">
                 <h3 class="font-semibold group-hover:text-primary transition-colors line-clamp-2">
-                  {book.data.title}
+                  {book.title}
                 </h3>
-                <p class="text-muted-foreground text-sm">{book.data.author}</p>
-                <div class="flex items-center justify-between mt-2">
-                  {book.data.rating && (
-                    <span class="text-yellow-500 text-sm">
-                      {renderStars(book.data.rating)}
-                    </span>
-                  )}
-                  {book.data.dateFinished && (
-                    <span class="text-muted-foreground text-xs">
-                      {formatDate(book.data.dateFinished)}
-                    </span>
-                  )}
+                <p class="text-muted-foreground text-sm line-clamp-1">{book.authors.join(", ")}</p>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                  <span class="text-yellow-500 text-sm">{renderStars(book.rating)}</span>
+                  <span class="text-muted-foreground text-xs">{formatDate(book.markedAt)}</span>
                 </div>
+                {book.comment && (
+                  <p class="text-sm text-muted-foreground mt-2 line-clamp-3">{book.comment}</p>
+                )}
               </div>
             </a>
           ))}
@@ -154,21 +138,25 @@ function formatDate(date: Date | undefined) {
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {wantToRead.map((book) => (
             <a
-              href={`/reading/${book.id}`}
+              href={book.url}
+              target="_blank"
+              rel="noopener noreferrer"
               class="group flex gap-3 p-3 rounded-lg border bg-card/50 hover:bg-card hover:shadow-md transition-all"
             >
-              {book.data.coverImage && (
+              {book.cover && (
                 <img
-                  src={book.data.coverImage}
-                  alt={`Cover of ${book.data.title}`}
+                  src={book.cover}
+                  alt={`Cover of ${book.title}`}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
                   class="w-12 h-16 object-cover rounded shadow"
                 />
               )}
               <div class="flex-1 min-w-0">
                 <h3 class="font-medium text-sm group-hover:text-primary transition-colors line-clamp-1">
-                  {book.data.title}
+                  {book.title}
                 </h3>
-                <p class="text-muted-foreground text-xs">{book.data.author}</p>
+                <p class="text-muted-foreground text-xs line-clamp-1">{book.authors.join(", ")}</p>
               </div>
             </a>
           ))}
@@ -177,10 +165,16 @@ function formatDate(date: Date | undefined) {
     )}
 
     {/* Empty State */}
-    {allBooks.length === 0 && (
+    {isEmpty && (
       <div class="text-center py-20 text-muted-foreground">
         <Book className="w-16 h-16 mx-auto mb-4 opacity-50" />
-        <p>No books yet. Add some to src/content/books/</p>
+        {!configured ? (
+          <p>NeoDB isn't connected yet. Set <code>NEODB_TOKEN</code> in <code>.dev.vars</code>.</p>
+        ) : list ? (
+          <p>No public books on NeoDB yet.</p>
+        ) : (
+          <p>The reading list couldn't be loaded from NeoDB. Please try again later.</p>
+        )}
       </div>
     )}
   </div>

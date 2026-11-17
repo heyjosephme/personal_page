@@ -6,7 +6,7 @@ This portfolio and blog uses Astro 7, React 19, TypeScript, and TailwindCSS 4, d
 
 - `src/pages/`: Astro routes and API endpoints; `src/layouts/`: shared page layouts.
 - `src/components/`: interactive React components and Astro components; `ui/` contains shadcn/ui primitives.
-- `src/content/`: Markdown blog posts, books, and pages. Follow the collection schemas in `src/content.config.ts`.
+- `src/content/`: Markdown blog posts and pages. Follow the collection schemas in `src/content.config.ts`.
 - `src/lib/`, `src/data/`, and `src/config/`: utilities, project data, and feature/comment configuration.
 - `src/styles/`: shared CSS; `src/assets/`: imported images; `public/`: static assets.
 - `scripts/`: build helpers; `dist/`: generated output.
