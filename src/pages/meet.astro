@@ -1,0 +1,7 @@
+---
+import { features } from "@/config/features";
+import ContentPage from "@/views/ContentPage.astro";
+
+if (!features.meet) return Astro.redirect("/");
+---
+<ContentPage locale="en" page="meet" />

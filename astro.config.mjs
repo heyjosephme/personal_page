@@ -28,7 +28,8 @@ export default defineConfig({
       filter: (page) =>
         (features.projects || !page.includes("/projects")) &&
         (features.reading || !page.includes("/reading")) &&
-        (features.sponsor || !page.includes("/sponsor")),
+        (features.sponsor || !page.includes("/sponsor")) &&
+        (features.meet || !page.includes("/meet")),
     }),
   ],
 

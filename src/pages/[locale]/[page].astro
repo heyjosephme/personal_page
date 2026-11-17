@@ -4,7 +4,7 @@ import { features } from "@/config/features";
 import ContentPage from "@/views/ContentPage.astro";
 export const prerender = true;
 export async function getStaticPaths() {
- const pages = await getCollection("pages", ({ data }) => data.lang !== "en" && (features.sponsor || data.translationKey !== "sponsor"));
+ const pages = await getCollection("pages", ({ data }) => data.lang !== "en" && (features.sponsor || data.translationKey !== "sponsor") && (features.meet || data.translationKey !== "meet"));
  return pages.map((page) => ({ params: { locale: page.data.lang, page: page.data.translationKey ?? page.id.replace(/^(ja|zh-cn)\//, "") }, props: { locale: page.data.lang, page: page.data.translationKey ?? page.id.replace(/^(ja|zh-cn)\//, "") } }));
 }
 ---

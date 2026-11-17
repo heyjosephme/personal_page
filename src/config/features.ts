@@ -6,10 +6,11 @@
 // sitemap. Flip back to `true` to restore it — no other edits needed.
 export const features = {
   projects: false, // /projects (+ /projects/[id]), nav/footer links, home "Featured Projects"
-  reading: false, // /reading (+ /reading/[slug]), nav/footer links
-  // /sponsor + footer link: local dev only until the sponsor accounts are live.
-  // (`import.meta.env` is undefined when astro.config.mjs imports this file.)
-  sponsor: import.meta.env?.DEV ?? false,
+  meet: true, // /meet (Cal.com booking link), footer link
+  // Local dev only for now (`import.meta.env` is undefined when
+  // astro.config.mjs imports this file, so these are off there too):
+  reading: import.meta.env?.DEV ?? false, // /reading (books from NeoDB), nav/footer links
+  sponsor: import.meta.env?.DEV ?? false, // /sponsor, footer link; waiting on the sponsor accounts
 } as const;
 
 export type Feature = keyof typeof features;

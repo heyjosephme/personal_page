@@ -14,7 +14,7 @@ This project uses **pnpm** as the package manager (Node 26, pinned via `mise.tom
 - `pnpm cf-typegen` - Generate Cloudflare Workers types (`wrangler types`)
 - `pnpm lint` / `pnpm format` - Lint / format with Biome (`pnpm lint:ci` for CI)
 - `pnpm astro check` - Astro + TypeScript diagnostics
-- `node --test tests/i18n.test.mjs` - i18n routing and translation tests (no package script)
+- `node --test tests/*.test.mjs` - i18n and NeoDB tests (no package script)
 
 > `dev`, `build`, and `preview` first run `scripts/generate-version.js`, which writes the current git commit to `src/version.ts` (gitignored; shown in the footer).
 
@@ -30,7 +30,7 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 - **TypeScript** with strict configuration
 - **Biome** for linting and formatting
 - **Cloudflare Workers** (static assets) for deployment via `@astrojs/cloudflare`
-- **Content collections** for blog, pages, and books
+- **Content collections** for blog and pages
 
 ### Key Architecture Patterns
 
@@ -40,9 +40,10 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 
 2. **Content Management**:
    - Collections defined in `src/content.config.ts` with Zod schemas + glob loaders
-   - `blog` (`src/content/blog/`), `pages` (`src/content/pages/`), `books` (`src/content/books/`)
+   - `blog` (`src/content/blog/`), `pages` (`src/content/pages/`)
    - The blog has no published posts yet, only drafts (`draft: true`). Drafts render in `pnpm dev` but are left out of production pages, RSS, and OG images. Until a locale has a published post, the hero's first link goes to `/now` instead of the blog (`hasPosts` in `src/views/Home.astro`)
-   - Section flags in `src/config/features.ts` currently hide Projects and Reading; flipping a flag restores the section everywhere (nav, footer, routes, sitemap)
+   - Section flags in `src/config/features.ts` hide Projects everywhere and show Reading and Sponsor in local dev only; a flag controls the section's nav and footer links, routes, and sitemap entries
+   - `/reading` shows books from NeoDB (`src/lib/neodb.ts`), fetched on the Worker and cached for an hour via the Cache API (`src/lib/reading-list.ts`). It needs `NEODB_TOKEN`: in `.dev.vars` locally, `wrangler secret put NEODB_TOKEN` in production. Only public marks are shown
 
 3. **Component Structure**:
    - `src/components/` - React components for interactive features
@@ -77,7 +78,7 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 1. **Local Development**: `pnpm dev` for hot reloading (dev SSR runs in workerd)
 2. **Content Creation**: Add Markdown to the relevant collection under `src/content/`, following its schema in `src/content.config.ts`
 3. **Component Development**: Follow existing patterns in `src/components/`; register any new React-island dependency in `optimizeDeps.include` (see above)
-4. **Testing**: `node --test tests/i18n.test.mjs` and `pnpm lint:ci`; `pnpm preview` to test the production build locally (stop `pnpm dev` first, see above)
+4. **Testing**: `node --test tests/*.test.mjs` and `pnpm lint:ci`; `pnpm preview` to test the production build locally (stop `pnpm dev` first, see above)
 5. **Deployment**: `pnpm deploy` builds and deploys to Cloudflare Workers
 
 ### File Structure Highlights
@@ -85,12 +86,12 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 src/
 ├── components/        # React components (+ ui/ for shadcn)
 ├── config/            # Feature flags (features.ts), Giscus config
-├── content/           # Content collections (blog, pages, books); pages/{ja,zh-cn}/ for translations
+├── content/           # Content collections (blog, pages); pages/{ja,zh-cn}/ for translations
 ├── content.config.ts  # Collection schemas (Zod + glob loaders)
 ├── data/              # Shared data (projects, etc.)
 ├── i18n/              # Locale config and UI/About/Contact strings (en, ja, zh-cn)
 ├── layouts/           # Astro layout templates
-├── lib/               # Blog, SEO, and general helpers
+├── lib/               # Blog, SEO, NeoDB, and general helpers
 ├── pages/             # Thin route files ([locale]/ for ja and zh-cn)
 ├── styles/            # Global styles
 ├── views/             # Shared page templates rendered by the routes
