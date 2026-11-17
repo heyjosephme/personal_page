@@ -40,6 +40,7 @@ const Footer = ({ commitHash, buildDate, locale = "en" }: FooterProps) => {
 			{ name: t.now, url: "/now" },
 			{ name: t.uses, url: "/uses" },
 			{ name: t.changelog, url: "/changelog" },
+			{ name: t.sponsor, url: "/sponsor", feature: "sponsor" },
 		] as { name: string; url: string; feature?: Feature }[]
 	).filter((link) => link.feature === undefined || features[link.feature]);
 

@@ -40,6 +40,7 @@ export const translatedPages = [
 	"/category",
 	"/now",
 	"/uses",
+	"/sponsor",
 	"/changelog",
 	"/contact",
 ];

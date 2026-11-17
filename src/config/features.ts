@@ -7,6 +7,9 @@
 export const features = {
   projects: false, // /projects (+ /projects/[id]), nav/footer links, home "Featured Projects"
   reading: false, // /reading (+ /reading/[slug]), nav/footer links
+  // /sponsor + footer link: local dev only until the sponsor accounts are live.
+  // (`import.meta.env` is undefined when astro.config.mjs imports this file.)
+  sponsor: import.meta.env?.DEV ?? false,
 } as const;
 
 export type Feature = keyof typeof features;
