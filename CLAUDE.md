@@ -13,8 +13,10 @@ This project uses **pnpm** as the package manager (Node 26, pinned via `mise.tom
 - `pnpm deploy` - Build and deploy to Cloudflare Workers (`wrangler deploy`)
 - `pnpm cf-typegen` - Generate Cloudflare Workers types (`wrangler types`)
 - `pnpm lint` / `pnpm format` - Lint / format with Biome (`pnpm lint:ci` for CI)
+- `pnpm astro check` - Astro + TypeScript diagnostics
+- `node --test tests/i18n.test.mjs` - i18n routing and translation tests (no package script)
 
-> `dev`, `build`, and `preview` first run `scripts/generate-version.js`, which stamps the current git commit into a version file used by the site footer / changelog.
+> `dev`, `build`, and `preview` first run `scripts/generate-version.js`, which writes the current git commit to `src/version.ts` (gitignored; shown in the footer).
 
 ## Architecture Overview
 
@@ -33,13 +35,14 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 ### Key Architecture Patterns
 
 1. **Hybrid Rendering**: Astro pages (`.astro`) for static content, React components (`.tsx`) for interactive UI
-   - Main landing page: `src/pages/index.astro` imports `src/LandingPage.tsx`
+   - Route files in `src/pages/` are thin: they pick a locale and render a shared template from `src/views/` (e.g. `src/pages/index.astro` → `src/views/Home.astro`, which renders `Hero`, recent posts, and `src/LandingPage.tsx`)
    - React islands hydrate via `client:*` directives
 
 2. **Content Management**:
    - Collections defined in `src/content.config.ts` with Zod schemas + glob loaders
    - `blog` (`src/content/blog/`), `pages` (`src/content/pages/`), `books` (`src/content/books/`)
-   - Note: the `blog` collection currently has no entries, so an empty-collection warning at build/dev is expected until a post is added (or the blog feature is retired)
+   - The blog has no published posts yet, only drafts (`draft: true`). Drafts render in `pnpm dev` but are left out of production pages, RSS, and OG images. Until a locale has a published post, the hero's first link goes to `/now` instead of the blog (`hasPosts` in `src/views/Home.astro`)
+   - Section flags in `src/config/features.ts` currently hide Projects and Reading; flipping a flag restores the section everywhere (nav, footer, routes, sitemap)
 
 3. **Component Structure**:
    - `src/components/` - React components for interactive features
@@ -54,11 +57,18 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 5. **Path Aliases**:
    - `@/*` maps to `src/*` (configured in `tsconfig.json` and `components.json`)
 
+6. **Internationalization** (Astro built-in i18n; details in `README.md`):
+   - English at `/`, Japanese at `/ja/`, Simplified Chinese at `/zh-cn/`; `src/pages/[locale]/` holds the `ja` and `zh-cn` routes
+   - UI strings live in `src/i18n/ui.ts` (every key must exist in all three locales, which `tests/i18n.test.mjs` checks); About and Contact copy in `src/i18n/about.ts` and `src/i18n/contact.ts`; translated pages in `src/content/pages/{ja,zh-cn}/` with `lang` and `translationKey` frontmatter
+   - Change copy in all three locales together. The self-description spans `src/i18n/ui.ts` (hero, site title, meta descriptions), `src/i18n/about.ts`, and the JSON-LD `jobTitle` in `src/components/StructuredData.astro`
+
 ### Important Configuration Details
 
 - **Cloudflare Workers**: Uses the `@astrojs/cloudflare` adapter (v14+) with `output: "server"`, deployed as a Worker with static assets. See `wrangler.jsonc` (`main: "@astrojs/cloudflare/entrypoints/server"`, assets served from `dist/client`).
 - **workerd dev SSR**: As of adapter v14, `astro dev` runs SSR inside Cloudflare's `workerd` runtime (not Node), so local dev mirrors production. `astro dev` also runs as a managed daemon — use `astro dev stop | status | logs`.
 - **React island cold-start (important gotcha)**: In the `workerd` dev SSR environment, Vite's dependency optimizer can split React across separate optimize passes and reload the worker mid-render, producing a first-request "Invalid hook call" / `Cannot read properties of null (reading 'useState')` error and a blank page that only resolves on refresh. To prevent this, `astro.config.mjs` pre-bundles React **and every React-island dependency** via `vite.optimizeDeps.include`. **When you add a new React island library, add it to that list**, otherwise the cold-start blank page can return.
+- **Don't build while the dev server is running (important gotcha)**: `astro build` (so also `pnpm preview` and `pnpm deploy`) rewrites Vite's client dependency cache, `node_modules/.vite/deps`, with production React. A dev server that's already running keeps serving that cache while compiling components for development, so every hydrated island (Navbar, Footer, …) throws `_jsxDEV is not a function` and React unmounts it: the header and footer flash and then disappear, in dev only. Production builds are unaffected. To recover, restart the dev server (`astro dev stop`, then `pnpm dev`); Vite re-optimizes on start. The dev daemon is shared, so check `astro dev status` before building, and don't stop a dev server you didn't start without saying so.
+- **Icons and share images**: the favicon set (`public/favicon/`, plus `public/favicon.ico` at the root) and the default share image (`public/og-image.png`, 1200×630) are static files built from a Blackletter J; regenerate them as a set. Blog posts get per-post OG images at build time from `src/pages/og/blog/[...slug].ts` (astro-og-canvas).
 - **Images**: `imageService: "compile"` is set on the adapter to keep compile-time image optimization (pre-v14 behavior), so `astro:assets` works without a Cloudflare Images (`IMAGES`) binding.
 - **Site URL**: `https://heyjoseph.me` (configured in `astro.config.mjs`).
 
@@ -67,19 +77,22 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 1. **Local Development**: `pnpm dev` for hot reloading (dev SSR runs in workerd)
 2. **Content Creation**: Add Markdown to the relevant collection under `src/content/`, following its schema in `src/content.config.ts`
 3. **Component Development**: Follow existing patterns in `src/components/`; register any new React-island dependency in `optimizeDeps.include` (see above)
-4. **Testing Build**: `pnpm preview` to test the production build locally
+4. **Testing**: `node --test tests/i18n.test.mjs` and `pnpm lint:ci`; `pnpm preview` to test the production build locally (stop `pnpm dev` first, see above)
 5. **Deployment**: `pnpm deploy` builds and deploys to Cloudflare Workers
 
 ### File Structure Highlights
 ```
 src/
 ├── components/        # React components (+ ui/ for shadcn)
-├── content/           # Content collections (blog, pages, books)
+├── config/            # Feature flags (features.ts), Giscus config
+├── content/           # Content collections (blog, pages, books); pages/{ja,zh-cn}/ for translations
 ├── content.config.ts  # Collection schemas (Zod + glob loaders)
 ├── data/              # Shared data (projects, etc.)
+├── i18n/              # Locale config and UI/About/Contact strings (en, ja, zh-cn)
 ├── layouts/           # Astro layout templates
-├── pages/             # Astro pages (routes)
-├── config/            # Site configuration
+├── lib/               # Blog, SEO, and general helpers
+├── pages/             # Thin route files ([locale]/ for ja and zh-cn)
 ├── styles/            # Global styles
-└── LandingPage.tsx    # Main landing page (React)
+├── views/             # Shared page templates rendered by the routes
+└── LandingPage.tsx    # Home sections below the hero: featured projects (when enabled), contact
 ```
