@@ -2,7 +2,7 @@
 title: "近况"
 lang: zh-cn
 translationKey: now
-lastUpdated: 2026-10-25T00:00:00Z
+lastUpdated: 2026-12-03T00:00:00Z
 description: "Joseph 最近在做什么，以及目前关注的方向。"
 ---
 # 我最近在做什么
@@ -11,7 +11,7 @@ description: "Joseph 最近在做什么，以及目前关注的方向。"
 现居**日本东京**，远程工作，也在探索本地开发者社区。
 
 ## 💻 正在开发
-**Koe** — 一款 AI 语音移动应用，使用 React Native（Expo）和 Supabase（BaaS）开发。
+**[Koe](https://koe.heyjoseph.me)**（声）— 用你克隆的声音每天给年迈父母打电话的 AI 语音陪伴应用。在你没空打电话的日子里陪他们聊天，并告诉你他们是否接听、有没有需要留意的情况。
 
 ## 🌱 正在学习
 - **庆应义塾大学通信教育课程** — 正在攻读学士学位。
