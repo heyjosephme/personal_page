@@ -1,0 +1,15 @@
+---
+import { features } from "@/config/features";
+import { defaultLocale, isLocale } from "@/i18n/config";
+import Reading from "@/views/Reading.astro";
+
+// Rendered on the Worker (books come from NeoDB at request time), so no getStaticPaths.
+export const prerender = false;
+
+const { locale } = Astro.params;
+if (!isLocale(locale) || locale === defaultLocale) {
+  return new Response(null, { status: 404 });
+}
+if (!features.reading) return Astro.redirect("/");
+---
+<Reading locale={locale} />

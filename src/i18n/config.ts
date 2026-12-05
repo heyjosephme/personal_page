@@ -39,6 +39,7 @@ export const translatedPages = [
 	"/tag",
 	"/category",
 	"/now",
+	"/reading",
 	"/uses",
 	"/sponsor",
 	"/meet",

@@ -7,9 +7,9 @@
 export const features = {
   projects: false, // /projects (+ /projects/[id]), nav/footer links, home "Featured Projects"
   meet: true, // /meet (Cal.com booking link), footer link
+  reading: true, // /reading (books from NeoDB, needs the NEODB_TOKEN secret), nav/footer links
   // Local dev only for now (`import.meta.env` is undefined when
   // astro.config.mjs imports this file, so these are off there too):
-  reading: import.meta.env?.DEV ?? false, // /reading (books from NeoDB), nav/footer links
   sponsor: import.meta.env?.DEV ?? false, // /sponsor, footer link; waiting on the sponsor accounts
 } as const;
 
