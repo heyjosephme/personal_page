@@ -2,7 +2,7 @@
 title: "使っているもの"
 lang: ja
 translationKey: uses
-lastUpdated: 2026-07-01T00:00:00Z
+lastUpdated: 2026-12-05T00:00:00Z
 description: "開発に使っているツール、ソフトウェア、ハードウェア。"
 ---
 # 使っているもの
@@ -27,25 +27,19 @@ description: "開発に使っているツール、ソフトウェア、ハード
 - Git + GitHub（Web画面より`gh` CLIを使用）
 - コマンドライン中心の作業
 
-**API開発**
-- 複雑なAPIテストにはPostman
-- 手軽なCLIリクエストにはHTTPie
-
 **コンテナーとデプロイ**
 - Docker + Colima（軽量なDockerランタイム）
-- RailsのデプロイにはKamal
-- このサイトにはCloudflare Workers
-
-**データベース**
-- 多くのプロジェクトでSQLite3
-- 基本的にCLIで操作（GUIツールは使いません）
+- VPSへのコンテナーのデプロイにはKamal
+- フルスタックのTypeScriptアプリ（例：React + Hono）にはCloudflare Workers
 
 ## 🖥️ ハードウェア
 **メインマシン**
-- MacBook Air/Pro（個人用・仕事用）
-- ノートPCだけのミニマルな構成
+- MacBook Air（個人用・仕事用）
 
-特別な周辺機器や大がかりなデスク環境は使わず、シンプルで持ち運びやすくしています。
+**キーボード**
+- HHKB Professional HYBRID Type-S
+
+それ以外に大がかりなデスク環境は使わず、シンプルで持ち運びやすくしています。
 
 ## 📝 生産性
 **メモ（よく使う順）**

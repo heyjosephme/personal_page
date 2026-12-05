@@ -1,6 +1,6 @@
 ---
 title: "Uses"
-lastUpdated: 2026-07-01T00:00:00Z
+lastUpdated: 2026-12-05T00:00:00Z
 description: "Tools, software, and hardware I use for development"
 ---
 
@@ -29,26 +29,20 @@ A living document of the tools, software, and hardware that power my daily work.
 - Git + GitHub (prefer `gh` CLI over web interface)
 - Command-line focused workflow
 
-**API Development**
-- Postman for complex API testing
-- HTTPie for quick CLI requests
-
 **Containers & Deployment**
 - Docker + Colima (lightweight Docker runtime)
-- Kamal for Rails apps
-- Cloudflare Workers for this site
-
-**Database**
-- SQLite3 for most projects
-- Primarily CLI-based (no GUI tools)
+- Kamal to deploy containers on a VPS
+- Cloudflare Workers for full-stack TypeScript apps (e.g. React + Hono)
 
 ## 🖥️ Hardware
 
 **Primary Machine**
-- MacBook Air/Pro (personal and work)
-- Minimalist setup - just the laptop
+- MacBook Air (personal and work)
 
-No fancy peripherals, no elaborate desk setup. Simple and portable.
+**Keyboard**
+- HHKB Professional HYBRID Type-S
+
+No elaborate desk setup beyond that. Simple and portable.
 
 ## 📝 Productivity
 

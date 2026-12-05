@@ -2,7 +2,7 @@
 title: "我的工具"
 lang: zh-cn
 translationKey: uses
-lastUpdated: 2026-07-01T00:00:00Z
+lastUpdated: 2026-12-05T00:00:00Z
 description: "我用于开发的工具、软件与硬件。"
 ---
 # 我使用的工具
@@ -27,25 +27,19 @@ description: "我用于开发的工具、软件与硬件。"
 - Git + GitHub（更喜欢 `gh` CLI，而非网页界面）
 - 以命令行为主的工作流
 
-**API 开发**
-- 使用 Postman 进行复杂 API 测试
-- 使用 HTTPie 快速发送 CLI 请求
-
 **容器与部署**
 - Docker + Colima（轻量级 Docker 运行时）
-- Kamal 部署 Rails 应用
-- 本站使用 Cloudflare Workers
-
-**数据库**
-- 多数项目使用 SQLite3
-- 主要使用 CLI，不用 GUI 工具
+- 使用 Kamal 将容器部署到 VPS
+- 使用 Cloudflare Workers 部署全栈 TypeScript 应用（例如 React + Hono）
 
 ## 🖥️ 硬件
 **主力电脑**
-- MacBook Air/Pro（个人与工作）
-- 极简配置：只用笔记本电脑
+- MacBook Air（个人与工作）
 
-没有花哨的外设，也没有复杂的桌面布置，保持简单便携。
+**键盘**
+- HHKB Professional HYBRID Type-S
+
+除此之外没有复杂的桌面布置，保持简单便携。
 
 ## 📝 效率工具
 **笔记（按偏好排序）**
