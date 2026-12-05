@@ -42,8 +42,8 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
    - Collections defined in `src/content.config.ts` with Zod schemas + glob loaders
    - `blog` (`src/content/blog/`), `pages` (`src/content/pages/`)
    - The blog has no published posts yet, only drafts (`draft: true`). Drafts render in `pnpm dev` but are left out of production pages, RSS, and OG images. Until a locale has a published post, the hero's first link goes to `/now` instead of the blog (`hasPosts` in `src/views/Home.astro`)
-   - Section flags in `src/config/features.ts` hide Projects everywhere and show Reading and Sponsor in local dev only; a flag controls the section's nav and footer links, routes, and sitemap entries
-   - `/reading` shows books from NeoDB (`src/lib/neodb.ts`), fetched on the Worker and cached for an hour via the Cache API (`src/lib/reading-list.ts`). It needs `NEODB_TOKEN`: in `.dev.vars` locally, `wrangler secret put NEODB_TOKEN` in production. Only public marks are shown
+   - Section flags in `src/config/features.ts` hide Projects everywhere and show Sponsor in local dev only; a flag controls the section's nav and footer links, routes, and sitemap entries
+   - `/reading` (all three locales, `src/views/Reading.astro`) shows books from NeoDB (`src/lib/neodb.ts`), fetched on the Worker and cached for an hour via the Cache API (`src/lib/reading-list.ts`). It needs `NEODB_TOKEN`: in `.dev.vars` locally, `wrangler secret put NEODB_TOKEN` in production. Only public marks are shown
 
 3. **Component Structure**:
    - `src/components/` - React components for interactive features
@@ -60,7 +60,7 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 
 6. **Internationalization** (Astro built-in i18n; details in `README.md`):
    - English at `/`, Japanese at `/ja/`, Simplified Chinese at `/zh-cn/`; `src/pages/[locale]/` holds the `ja` and `zh-cn` routes
-   - UI strings live in `src/i18n/ui.ts` (every key must exist in all three locales, which `tests/i18n.test.mjs` checks); About and Contact copy in `src/i18n/about.ts` and `src/i18n/contact.ts`; translated pages in `src/content/pages/{ja,zh-cn}/` with `lang` and `translationKey` frontmatter
+   - UI strings live in `src/i18n/ui.ts` (every key must exist in all three locales, which `tests/i18n.test.mjs` checks); About, Contact, and homepage services copy in `src/i18n/about.ts`, `src/i18n/contact.ts`, and `src/i18n/services.ts`; translated pages in `src/content/pages/{ja,zh-cn}/` with `lang` and `translationKey` frontmatter
    - Change copy in all three locales together. The self-description spans `src/i18n/ui.ts` (hero, site title, meta descriptions), `src/i18n/about.ts`, and the JSON-LD `jobTitle` in `src/components/StructuredData.astro`
 
 ### Important Configuration Details

@@ -8,6 +8,7 @@ const t = ui[locale];
 
 import Hero from "@/components/Hero";
 import { RecentBlogPosts } from "@/components/RecentBlogPosts";
+import Services from "@/components/Services";
 import StructuredData from "@/components/StructuredData.astro";
 import LandingPage from "@/LandingPage.tsx";
 import Layout from "@/layouts/Layout.astro";
@@ -39,6 +40,8 @@ const sortedPosts = enhancedPosts.sort((a, b) => {
         <Hero locale={locale} hasPosts={sortedPosts.length > 0} />
       </div>
     </section>
+
+    <Services locale={locale} />
 
     <RecentBlogPosts locale={locale} posts={sortedPosts} maxPosts={5} client:load />
 

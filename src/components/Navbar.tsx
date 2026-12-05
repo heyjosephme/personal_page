@@ -1,11 +1,11 @@
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { ButtonThemeSwitcher } from "@/components/ThemeSwitcher";
+import { type Feature, features } from "@/config/features";
+import { type Locale, localePath } from "@/i18n/config";
 import { localizedNavPath } from "@/i18n/navigation";
 import { ui } from "@/i18n/ui";
-import { localePath, type Locale } from "@/i18n/config";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
-import { ButtonThemeSwitcher } from "@/components/ThemeSwitcher";
-import { features, type Feature } from "@/config/features";
 
 const Navbar = ({
 	locale = "en",
@@ -19,13 +19,11 @@ const Navbar = ({
 
 	const navItems = (
 		[
-			{ name: t.home, path: "/" },
-			{ name: t.blog, path: "/blog" },
-			{ name: t.projects, path: "/projects", feature: "projects" },
-			{ name: t.reading, path: "/reading", feature: "reading" },
-			{ name: t.now, path: "/now" },
-			{ name: t.uses, path: "/uses" },
 			{ name: t.about, path: "/about" },
+			{ name: t.projects, path: "/projects", feature: "projects" },
+			{ name: t.blog, path: "/blog" },
+			{ name: t.now, path: "/now" },
+			{ name: t.reading, path: "/reading", feature: "reading" },
 		] as { name: string; path: string; feature?: Feature }[]
 	).filter((item) => item.feature === undefined || features[item.feature]);
 
@@ -63,6 +61,11 @@ const Navbar = ({
 
 					{/* Right side actions */}
 					<div className="flex-none flex items-center gap-2">
+						{features.meet && (
+							<Button size="sm" className="hidden md:inline-flex" asChild>
+								<a href={localizedNavPath(locale, "/meet")}>{t.meet}</a>
+							</Button>
+						)}
 						<div className="hidden md:flex items-center space-x-2">
 							<ButtonThemeSwitcher locale={locale} />
 						</div>
@@ -120,6 +123,14 @@ const Navbar = ({
 									{item.name}
 								</a>
 							))}
+							{features.meet && (
+								<a
+									href={localizedNavPath(locale, "/meet")}
+									className="block rounded-md px-3 py-2 text-base font-semibold hover:bg-accent hover:text-accent-foreground transition-all duration-150 active:scale-95"
+								>
+									{t.meet}
+								</a>
+							)}
 							<div className="px-3 py-2 border-t mt-2 pt-2">
 								<div className="flex items-center justify-between">
 									<span className="text-sm font-medium">{t.theme}</span>
