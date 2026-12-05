@@ -14,7 +14,7 @@ Have a project in mind, or want to talk about working together? Pick a time that
 ## 💬 Good reasons to book
 
 - **Freelance work** - a web or mobile project you'd like help with
-- **Collaboration** - an indie project or MVP you want to build together
+- **Fractional CTO or co-founding** - a product or MVP you want to take from 0 to 1 together
 - **A quick hello** - questions about something I've built or written
 
 ## 🕐 Good to know

@@ -1,6 +1,6 @@
 ---
 title: "What I'm up to now"
-lastUpdated: 2026-12-03T00:00:00Z
+lastUpdated: 2026-12-05T00:00:00Z
 description: "What Joseph is currently working on and focused on"
 ---
 
@@ -17,21 +17,20 @@ Based in **Tokyo, Japan**, working remotely and exploring the local dev communit
 ## 🌱 Learning
 
 - **Keio Tsushin** - Pursuing a bachelor's degree through Keio University's distance learning program
-- **TypeScript monorepos** - Organizing apps and shared packages in a single TypeScript codebase
-- **React Native** - Developing mobile apps
+- **Native iOS development** - Building apps in Swift
+- **LLM-based products** - How to design and build projects around large language models
 
 ## 📚 Reading & Watching
 
 - Books of all kinds: novels, economics, and more
 - Anime and manga that inspire my coding approach
-- Tokyo dev meetup content
 
 ## 🎯 Current Focus
 
-Building side-projects for personal use and MVPs with partners. Documenting my journey through blog posts about:
+Taking projects from 0 to 1 as a fractional CTO and co-founder: building good products at low cost. Documenting my journey through blog posts about:
 
-- Lessons from the Tokyo dev scene
-- Full-stack development with TypeScript and React
+- How to build a good product from 0 to 1 on a small budget
+- How to integrate LLMs well without the costs running away
 
 ---
 

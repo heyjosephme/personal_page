@@ -12,12 +12,12 @@ export const aboutSections: Record<
 		{
 			title: "Technical Focus",
 			badge: "Skills",
-			text: "Freelance full-stack developer working mostly in TypeScript, with React, React Native, and Supabase. Ruby on Rails is still in my toolbox, too.",
+			text: "Freelance full-stack developer working mostly in TypeScript, with React, Next.js, NestJS, Hono, and React Native. Ruby on Rails is still in my toolbox, too.",
 		},
 		{
 			title: "Current Chapter",
 			badge: "Now",
-			text: "Currently working on indie projects. Building in public and sharing the journey with fellow creators.",
+			text: "Co-founder of several projects. Building in public and sharing the journey with fellow creators.",
 		},
 		{
 			title: "Beyond Code",
@@ -34,12 +34,12 @@ export const aboutSections: Record<
 		{
 			title: "技術分野",
 			badge: "スキル",
-			text: "TypeScriptを中心に活動するフリーランスのフルスタック開発者です。React、React Native、Supabaseを使って開発しており、Ruby on Railsも引き続き使っています。",
+			text: "TypeScriptを中心に活動するフリーランスのフルスタック開発者です。React、Next.js、NestJS、Hono、React Nativeを使って開発しており、Ruby on Railsも引き続き使っています。",
 		},
 		{
 			title: "いま取り組んでいること",
 			badge: "近況",
-			text: "個人プロジェクトを開発しています。開発の過程を公開し、同じようにものづくりをする仲間と学びを共有しています。",
+			text: "複数のプロジェクトに共同創業者として取り組んでいます。開発の過程を公開し、同じようにものづくりをする仲間と学びを共有しています。",
 		},
 		{
 			title: "コードの外で",
@@ -56,12 +56,12 @@ export const aboutSections: Record<
 		{
 			title: "技术方向",
 			badge: "技能",
-			text: "我是一名自由职业全栈开发者，以 TypeScript 为主，使用 React、React Native 和 Supabase 构建应用，Ruby on Rails 也仍在我的工具箱里。",
+			text: "我是一名自由职业全栈开发者，以 TypeScript 为主，使用 React、Next.js、NestJS、Hono 和 React Native 构建应用，Ruby on Rails 也仍在我的工具箱里。",
 		},
 		{
 			title: "当前阶段",
 			badge: "近况",
-			text: "目前在做独立开发项目，公开分享开发过程，与其他创作者交流经验和心得。",
+			text: "目前作为联合创始人参与多个项目，公开分享开发过程，与其他创作者交流经验和心得。",
 		},
 		{
 			title: "代码之外",
