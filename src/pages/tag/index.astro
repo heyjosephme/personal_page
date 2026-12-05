@@ -1,5 +1,6 @@
 ---
 import TagIndex from "@/views/TagIndex.astro";
+export const prerender = true;
 const locale = Astro.props.locale ?? "en";
 ---
 <TagIndex locale={locale}  />

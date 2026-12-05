@@ -1,5 +1,6 @@
 ---
 import CategoryIndex from "@/views/CategoryIndex.astro";
+export const prerender = true;
 const locale = Astro.props.locale ?? "en";
 ---
 <CategoryIndex locale={locale}  />
