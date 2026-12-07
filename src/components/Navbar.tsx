@@ -30,7 +30,7 @@ const Navbar = ({
 	return (
 		<nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
 			<div className="mx-auto max-w-7xl px-4">
-				<div className="flex min-h-16 items-center justify-between gap-3">
+				<div className="flex min-h-16 items-center justify-between gap-3 md:grid md:grid-cols-[1fr_auto_1fr]">
 					{/* Logo/Name */}
 					<div className="flex-none text-xl font-bold animate-fade-in-up">
 						<a
@@ -42,7 +42,7 @@ const Navbar = ({
 					</div>
 
 					{/* Desktop Navigation - Centered */}
-					<div className="hidden md:flex flex-1 items-center justify-center">
+					<div className="hidden md:flex items-center justify-center">
 						<div className="flex items-center gap-4">
 							{navItems.map((item) => (
 								<a
@@ -60,7 +60,7 @@ const Navbar = ({
 					</div>
 
 					{/* Right side actions */}
-					<div className="flex-none flex items-center gap-2">
+					<div className="flex-none flex items-center gap-2 md:justify-self-end">
 						{features.meet && (
 							<Button size="sm" className="hidden md:inline-flex" asChild>
 								<a href={localizedNavPath(locale, "/meet")}>{t.meet}</a>
