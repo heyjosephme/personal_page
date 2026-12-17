@@ -1,6 +1,6 @@
 ---
 title: "What I'm up to now"
-lastUpdated: 2026-12-05T00:00:00Z
+lastUpdated: 2026-12-17T00:00:00Z
 description: "What Joseph is currently working on and focused on"
 ---
 
@@ -13,6 +13,8 @@ Based in **Tokyo, Japan**, working remotely and exploring the local dev communit
 ## 💻 Currently Building
 
 **[Koe](https://koe.heyjoseph.me)** (声) - An AI voice companion that calls your elderly parents every day in your own cloned voice. It keeps them company when you can't call yourself, and tells you whether they picked up and if anything sounds wrong.
+
+**[NorenBooks](https://github.com/heyjosephme/freemon)** - Open-source bookkeeping and tax filing for freelancers and small businesses in Japan. It keeps double-entry books and invoices through the year, so the yearly tax return is mostly done by the time it's due.
 
 ## 🌱 Learning
 

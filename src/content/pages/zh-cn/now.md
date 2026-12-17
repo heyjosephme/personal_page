@@ -2,7 +2,7 @@
 title: "近况"
 lang: zh-cn
 translationKey: now
-lastUpdated: 2026-12-05T00:00:00Z
+lastUpdated: 2026-12-17T00:00:00Z
 description: "Joseph 最近在做什么，以及目前关注的方向。"
 ---
 # 我最近在做什么
@@ -12,6 +12,8 @@ description: "Joseph 最近在做什么，以及目前关注的方向。"
 
 ## 💻 正在开发
 **[Koe](https://koe.heyjoseph.me)**（声）— 用你克隆的声音每天给年迈父母打电话的 AI 语音陪伴应用。在你没空打电话的日子里陪他们聊天，并告诉你他们是否接听、有没有需要留意的情况。
+
+**[NorenBooks](https://github.com/heyjosephme/freemon)** — 面向日本自由职业者和小微企业的开源记账与报税应用。全年管理复式记账和发票，让每年的确定申告到期时基本准备就绪。
 
 ## 🌱 正在学习
 - **庆应义塾大学通信教育课程** — 正在攻读学士学位。
