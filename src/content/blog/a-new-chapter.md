@@ -1,36 +1,40 @@
 ---
 title: "A New Chapter"
-date: 2026-11-01T00:00:00Z # TODO: set to the day you publish
-draft: true
+translationKey: a-new-chapter
+date: 2026-11-01T00:00:00Z
+draft: false
 categories: ["Career"]
 tags: ["Freelancing", "FractionalCTO", "Keio"]
-description: "I've wrapped up my role as a forward deployed engineer. Next up: freelance development, co-founding projects like Koe, and a bachelor's degree at Keio."
+description: "I've wrapped up a freelance software engineering role. Next up: contract development, fractional CTO work, co-founding Koe and NorenBooks, and a degree at Keio University."
 ---
 
-Hi, I'm Joseph, a developer based in Tokyo. I've just wrapped up my role as a forward
-deployed engineer, and I'm starting a new chapter: freelance development and fractional CTO
-work, a few co-founded products, and a Keio degree somewhere in between.
-
-<!-- TODO: a line or two on why you made the move, or what FDE work taught you. -->
+Hi, I'm Joseph, a developer based in Tokyo. I've just wrapped up a freelance
+software engineering role, and I'm starting a new chapter: contract development and
+fractional CTO work, a few co-founded products, and a university degree somewhere in
+between.
 
 ## What I'm doing now
 
-- **Freelance development.** I work across the stack, mostly in TypeScript with React,
-  React Native, and Supabase, and I still reach for Ruby on Rails when a project calls
-  for it. If you have something you'd like a hand with, [get in touch](/contact).
-- **Co-founding.** I'm building **Koe**, an AI voice app for mobile, with React Native
-  (Expo) and Supabase.
-- **Studying.** I'm working toward a bachelor's degree through Keio University's
-  distance learning program (Keio Tsushin).
+- **Freelance development.** I take on contract work, much of it through friends and
+  people I've worked with before, and help early teams as a fractional CTO. I work
+  across the stack, mostly in TypeScript with React, Next.js, NestJS, Hono, and React
+  Native, and I still reach for Ruby on Rails when a project calls for it. If you have
+  something you'd like a hand with, [book a call](/meet) or [get in touch](/contact).
+- **Co-founding.** I'm building **[Koe](https://koe.heyjoseph.me)**, an AI voice
+  companion that calls your elderly parents every day in your own cloned voice, and
+  **[NorenBooks](https://github.com/heyjosephme/freemon)**, open-source bookkeeping
+  and tax filing for freelancers and small businesses in Japan.
+- **Studying.** I'm working toward a bachelor's degree in economics through Keio
+  University's correspondence program (慶應通信, Keio Tsushin).
 
 ## What I'll write about
 
 This blog is where I'll go into more depth than the [Now](/now) page allows:
 
-- Freelancing and co-founding: what I'm shipping, what's working, and what isn't
-- TypeScript, React Native, and monorepo notes from real projects
-- Studying at Keio while working
-- Books I'm reading, from novels to economics
+- Freelancing and co-founding: what's working and what isn't
+- Software and architecture: the decisions and problems from my own projects
+- Economics, history, and politics, alongside my studies at Keio
+- Books I'm reading
 - Dev life in Tokyo
 
 I'd rather write a handful of honest posts than a pile of filler, so expect quality

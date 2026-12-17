@@ -41,7 +41,7 @@ This is an **Astro-based portfolio/blog site** deployed to **Cloudflare Workers*
 2. **Content Management**:
    - Collections defined in `src/content.config.ts` with Zod schemas + glob loaders
    - `blog` (`src/content/blog/`), `pages` (`src/content/pages/`)
-   - The blog has no published posts yet, only drafts (`draft: true`). Drafts render in `pnpm dev` but are left out of production pages, RSS, and OG images. Until a locale has a published post, the hero's first link goes to `/now` instead of the blog (`hasPosts` in `src/views/Home.astro`)
+   - Drafts (`draft: true`) render in `pnpm dev` but are left out of production pages, RSS, and OG images. Translations live in `src/content/blog/{ja,zh-cn}/` and share a `translationKey`. Until a locale has a published post, the hero's first link goes to `/now` instead of the blog (`hasPosts` in `src/views/Home.astro`)
    - Section flags in `src/config/features.ts` show Sponsor in local dev only; a flag controls the section's nav and footer links, routes, and sitemap entries
    - `/reading` (all three locales, `src/views/Reading.astro`) shows books from NeoDB (`src/lib/neodb.ts`), fetched on the Worker and cached for an hour via the Cache API (`src/lib/reading-list.ts`). It needs `NEODB_TOKEN`: in `.dev.vars` locally, `wrangler secret put NEODB_TOKEN` in production. Only public marks are shown
 
