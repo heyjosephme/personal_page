@@ -5,7 +5,6 @@
 // home, its dynamic detail pages aren't generated, and it's dropped from the
 // sitemap. Flip back to `true` to restore it — no other edits needed.
 export const features = {
-  projects: false, // /projects (+ /projects/[id]), nav/footer links, home "Featured Projects"
   meet: true, // /meet (Cal.com booking link), footer link
   reading: true, // /reading (books from NeoDB, needs the NEODB_TOKEN secret), nav/footer links
   // Local dev only for now (`import.meta.env` is undefined when

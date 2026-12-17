@@ -1,7 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { Button } from "@/components/ui/button";
-import { features } from "@/config/features";
 
 import { localeFromPath, localePath } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -41,12 +40,6 @@ const description = messages.description;
       <div class="mt-12 text-sm text-muted-foreground">
         <p class="mb-2">{messages.links}</p>
         <div class="flex gap-4 justify-center">
-          {features.projects && (
-            <>
-              <a href="/projects" class="hover:text-foreground transition-colors">{t.projects}</a>
-              <span>·</span>
-            </>
-          )}
           <a href={localePath(locale, "/now")} class="hover:text-foreground transition-colors">{t.now}</a>
           <span>·</span>
           <a href={localePath(locale, "/uses")} class="hover:text-foreground transition-colors">{t.uses}</a>

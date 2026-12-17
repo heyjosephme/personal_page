@@ -29,7 +29,7 @@ src/
 ├── components/        # React components
 │   └── ui/           # shadcn/ui components
 ├── content/          # Content collections (blog, pages)
-├── data/             # Shared data (projects)
+├── data/             # Homepage projects (projects.ts)
 ├── layouts/          # Astro layout templates
 ├── lib/              # Utilities and blog helpers
 ├── pages/            # Astro pages (routes)
@@ -76,8 +76,8 @@ point to each translation; `hreflang` links only connect available versions.
 Blog translations share view counts through their translation key; comments remain
 separate by pathname. Generated sharing images use Noto CJK fonts for Japanese and
 Chinese; their first generation requires network access to the font sources.
-Projects and Reading remain disabled by the existing feature flags; their content
-has not been translated.
+The homepage projects live in `src/data/projects.ts`, one entry each with copy for
+all three languages.
 
 Run `node --test tests/i18n.test.mjs` for locale/URL/dictionary checks, then build
 and verify the localized routes and sitemap. There is no automatic translation

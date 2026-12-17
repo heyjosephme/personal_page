@@ -20,7 +20,6 @@ const Navbar = ({
 	const navItems = (
 		[
 			{ name: t.about, path: "/about" },
-			{ name: t.projects, path: "/projects", feature: "projects" },
 			{ name: t.blog, path: "/blog" },
 			{ name: t.now, path: "/now" },
 			{ name: t.reading, path: "/reading", feature: "reading" },

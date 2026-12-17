@@ -3,7 +3,6 @@ import type { Locale } from "./config";
 const en = {
 	home: "Home",
 	blog: "Blog",
-	projects: "Projects",
 	reading: "Reading",
 	now: "Now",
 	uses: "Uses",
@@ -87,7 +86,6 @@ type Dictionary = { [K in keyof typeof en]: string };
 const ja: Dictionary = {
 	home: "ホーム",
 	blog: "ブログ",
-	projects: "プロジェクト",
 	reading: "読書",
 	now: "近況",
 	uses: "使っているもの",
@@ -169,7 +167,6 @@ const ja: Dictionary = {
 const zh: Dictionary = {
 	home: "首页",
 	blog: "博客",
-	projects: "项目",
 	reading: "阅读",
 	now: "近况",
 	uses: "我的工具",

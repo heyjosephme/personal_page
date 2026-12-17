@@ -1,174 +1,101 @@
-// Project data - single source of truth
+import type { Locale } from "@/i18n/config";
+
+// Single source of truth for the homepage "What I'm building" section.
+// Facts that don't depend on language sit on the project; everything a
+// visitor reads is translated per locale.
 export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  imageUrl?: string;
-  featured?: boolean;
-  longDescription?: string;
-  challenges?: string[];
-  learnings?: string[];
+	id: string;
+	name: string;
+	/** Public link, or omitted while there is nothing public to point at. */
+	link?: { url: string; kind: "website" | "github" };
+	copy: Record<Locale, { status: string; text: string }>;
 }
 
 export const projects: Project[] = [
-  {
-    id: "bumplink",
-    title: "Bumplink",
-    description:
-      "A bilateral contact exchange app using QR codes and real-time coordination. Meet someone, scan, approve, take a selfie together, save the contact.",
-    longDescription:
-      "Bumplink reimagines how people exchange contact information by making it bilateral, visual, and memorable. When two users meet, one generates a QR code containing their contact preset. After scanning, both users see a preview and must approve the exchange before continuing. The app then opens the camera for a selfie together, creating a memorable association with the new contact. Built with React Native (Expo) for cross-platform mobile and Rails 8 API with Action Cable for real-time WebSocket coordination.",
-    tags: [
-      "React Native",
-      "Expo",
-      "Rails 8 API",
-      "Action Cable",
-      "WebSockets",
-      "TypeScript",
-    ],
-    featured: true,
-    challenges: [
-      "Real-time bilateral coordination via WebSockets between two mobile devices",
-      "QR code generation with embedded contact preset data",
-      "Managing exchange session lifecycle with 10-minute expiration",
-      "Camera integration for shared selfies during the exchange flow",
-      "Cross-platform mobile development (iOS & Android) with Expo",
-      "Secure session management with token-based API authentication",
-    ],
-    learnings: [
-      "React Native with Expo Router file-based navigation",
-      "Rails 8 Solid stack (solid_cache, solid_queue, solid_cable)",
-      "Action Cable for real-time WebSocket communication from mobile clients",
-      "QR code bilateral exchange patterns and UX flows",
-      "Mobile camera and image handling with expo-camera and expo-image-picker",
-      "Cross-platform mobile development targeting iOS and Android",
-      "Stateful session management with real-time coordination",
-    ],
-  },
-  {
-    id: "threeweigh",
-    title: "ThreeWeigh",
-    description:
-      "A modern weight tracker and intermittent fasting app built with Rails 8. Features real-time updates, progress visualization, and comprehensive fasting management.",
-    longDescription:
-      "ThreeWeigh is a comprehensive health tracking application that combines weight monitoring with intermittent fasting management. Built with Ruby on Rails 8 and Hotwire, it provides real-time updates through WebSockets, allowing users to see their progress instantly. The app features interactive charts powered by Chart.js, multiple fasting protocols (16:8, 18:6, 24h, etc.), and a responsive design that works seamlessly across devices.",
-    tags: [
-      "Ruby on Rails 8",
-      "Hotwire",
-      "PostgreSQL",
-      "Chart.js",
-      "Tailwind CSS",
-    ],
-    githubUrl: "https://github.com/heyjosephme/ThreeWeigh",
-    liveUrl: "https://threeweigh.heyjoseph.me",
-    featured: true,
-    challenges: [
-      "Implementing real-time fasting timers with WebSocket connections",
-      "Creating responsive chart visualizations for weight trends",
-      "Managing complex fasting state transitions",
-      "Optimizing database queries for historical data analysis",
-    ],
-    learnings: [
-      "Advanced Hotwire techniques for real-time UI updates",
-      "Chart.js integration with dynamic data",
-      "Rails 8 authentication and authorization patterns",
-      "Mobile-first responsive design principles",
-    ],
-  },
-  {
-    id: "keio-tsushin",
-    title: "Keio Tsushin",
-    description:
-      "A full-featured credit management system for Keio University distance learning students. Features course planning, deadline tracking, and graduation progress dashboards built with Rails 8 and Phlex.",
-    longDescription:
-      "Keio Tsushin (慶應通信) is a comprehensive course and credit management application for Keio University's distance learning program. Students can plan courses on a Kanban-style board, track progress toward 124 credit graduation requirements, manage report/exam deadlines via a monthly calendar, and monitor category-based credit breakdowns (必修, 選択, 外国語, 体育). The app features Rails 8 native authentication, user profiles with major selection and graduation planning, Japanese language support throughout, and 17 courses across Economics, Law, and Literature majors. Built entirely with Phlex components (no ERB), the Solid stack for production infrastructure, and deployed via Kamal to a custom domain.",
-    tags: [
-      "Ruby on Rails 8",
-      "Phlex",
-      "Hotwire",
-      "Tailwind CSS 4",
-      "Kamal",
-      "Authentication",
-    ],
-    githubUrl: "https://github.com/heyjosephme/keio-tsushin",
-    liveUrl: "https://keiotsushin.heyjoseph.me",
-    featured: true,
-    challenges: [
-      "Building a complete view layer with Phlex components (zero ERB)",
-      "Implementing Rails 8 native authentication with session management",
-      "Designing hybrid data models (YAML catalog + database enrollments)",
-      "Creating Kanban-style course planning with status transitions",
-      "Calculating complex credit requirements across multiple categories",
-    ],
-    learnings: [
-      "Phlex component architecture for type-safe Ruby views",
-      "Rails 8 native authentication patterns (replacing Devise)",
-      "Kamal deployment with Docker and SQLite persistence",
-      "Japanese i18n for education-specific terminology",
-      "Building domain-specific tools for university systems",
-      "Hybrid static (YAML) and dynamic (DB) data modeling",
-    ],
-  },
-  {
-    id: "days-at-work",
-    title: "Days at Work--",
-    description:
-      "An elegant countdown application to track time until leaving a job, featuring business day calculations, Japanese holiday integration, and philosophical reflections on freedom.",
-    longDescription:
-      "Days at Work-- is a sophisticated countdown application that helps users track time until their exit date with precision and meaning. Beyond simple day counting, it calculates business days by excluding weekends, Japanese public holidays, and custom off-days. The app includes milestone celebrations at 25%, 50%, and 75% progress, an animated progress bar, and a thoughtful '/freedom' page exploring what freedom truly means beyond just leaving a job. Built with modern web technologies, it demonstrates advanced date calculations, state management, and delightful micro-animations.",
-    tags: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS",
-      "Motion",
-      "date-fns",
-    ],
-    githubUrl: "https://github.com/heyjosephme/daysAtWork--",
-    liveUrl: "https://days-at-work-minus-minus.heyjoseph.me/",
-    featured: true,
-    challenges: [
-      "Implementing accurate business day calculations with Japanese holidays",
-      "Creating smooth real-time countdown animations",
-      "Managing complex date state with localStorage persistence",
-      "Designing milestone celebration UX without being intrusive",
-      "Balancing technical precision with philosophical depth",
-    ],
-    learnings: [
-      "Next.js 16 App Router with Turbopack",
-      "Advanced date-fns and dayjs usage for complex calculations",
-      "Motion library for declarative animations",
-      "Custom React hooks for countdown logic",
-      "Integration with date-holidays library for localization",
-      "OKLCH color system in Tailwind CSS",
-      "Philosophical product design and meaningful user experiences",
-    ],
-  },
-  {
-    id: "is-react-dead",
-    title: "Is React Dead?",
-    description:
-      "A satirical single-purpose site answering the internet's favorite recurring question with the appropriate nuance: No. Features real-time stats from npm and GitHub APIs.",
-    longDescription:
-      "Every few months, someone asks 'Is React dead?' despite it powering millions of websites. This site exists to answer with appropriate nuance: No. The stats page fetches real-time data from npm downloads and GitHub (stars, forks, issues) to prove React is very much alive. Built with Astro for static generation and Tailwind CSS for styling, the site ironically uses no React at all—just pure HTML, CSS, and minimal JavaScript. Inspired by isrubydead.com and israilsdead.com, it captures the deadpan humor needed to respond to technology 'obituary' takes.",
-    tags: ["Astro 5", "Tailwind CSS 4", "API Integration", "Satire"],
-    githubUrl: "https://github.com/heyjosephme/isReactDead",
-    liveUrl: "https://isReactDead.com",
-    featured: false,
-    challenges: [
-      "Fetching real-time data from npm and GitHub APIs at build time",
-      "Creating a bold, minimalist design with maximum impact",
-      "Deploying static site with dynamic data on Cloudflare Pages",
-      "Capturing deadpan humor through design and copy",
-    ],
-    learnings: [
-      "Astro's server-side rendering for API data fetching",
-      "Cloudflare Pages deployment for Astro projects",
-      "Satirical product design and minimalist UX",
-      "Building single-purpose sites with clear messaging",
-    ],
-  },
+	{
+		id: "koe",
+		name: "Koe",
+		link: { url: "https://koe.heyjoseph.me", kind: "website" },
+		copy: {
+			en: {
+				status: "Co-founder · Private testing",
+				text: "An AI voice companion that calls your elderly parents every day in your own cloned voice, and tells you whether they picked up.",
+			},
+			ja: {
+				status: "共同創業 · 非公開テスト中",
+				text: "あなたの声をクローンしたAIが、高齢の親に毎日電話をかける音声コンパニオン。電話に出たかどうかも知らせます。",
+			},
+			"zh-cn": {
+				status: "联合创始人 · 内部测试中",
+				text: "用你克隆的声音每天给年迈父母打电话的 AI 语音陪伴应用，并告诉你他们是否接听。",
+			},
+		},
+	},
+	{
+		// Codename "freemon" (the repo name); the public brand is NorenBooks.
+		id: "norenbooks",
+		name: "NorenBooks",
+		link: { url: "https://github.com/heyjosephme/freemon", kind: "github" },
+		copy: {
+			en: {
+				status: "Open source · In development",
+				text: "Bookkeeping and tax filing for freelancers and small businesses in Japan: double-entry books, invoices, and the yearly tax return. The web app is the main product, with a mobile app and landing page to follow.",
+			},
+			ja: {
+				status: "オープンソース · 開発中",
+				text: "日本のフリーランスや小規模事業者のための記帳・税務申告アプリ。複式簿記、請求書、毎年の確定申告に対応します。中心はWebアプリで、モバイルアプリとランディングページも準備中です。",
+			},
+			"zh-cn": {
+				status: "开源 · 开发中",
+				text: "面向日本自由职业者和小微企业的记账与报税应用：复式记账、发票，以及每年的确定申告。主体是 Web 应用，移动应用和落地页也在准备中。",
+			},
+		},
+	},
+	{
+		id: "keio-tsushin",
+		name: "Keio Tsushin",
+		link: {
+			url: "https://github.com/heyjosephme/keio-tsushin",
+			kind: "github",
+		},
+		copy: {
+			en: {
+				status: "Personal project · Open source",
+				text: "A course planner and credit tracker for Keio University's distance learning program. I built it for my own degree.",
+			},
+			ja: {
+				status: "個人プロジェクト · オープンソース",
+				text: "慶應義塾大学 通信教育課程のための履修計画・単位管理ツール。自分の学位取得のために作りました。",
+			},
+			"zh-cn": {
+				status: "个人项目 · 开源",
+				text: "面向庆应义塾大学通信教育课程的选课规划与学分管理工具，为我自己的学位而做。",
+			},
+		},
+	},
 ];
+
+export const showcaseText: Record<
+	Locale,
+	{ heading: string; intro: string; website: string; github: string }
+> = {
+	en: {
+		heading: "What I'm building",
+		intro:
+			"Still in the works, none of them finished: here's where each one stands.",
+		website: "Website",
+		github: "GitHub",
+	},
+	ja: {
+		heading: "いま作っているもの",
+		intro: "どれもまだ開発の途中です。それぞれの現在地を載せています。",
+		website: "Webサイト",
+		github: "GitHub",
+	},
+	"zh-cn": {
+		heading: "我正在做的项目",
+		intro: "这些项目都还在进行中，这里写的是各自目前的阶段。",
+		website: "网站",
+		github: "GitHub",
+	},
+};

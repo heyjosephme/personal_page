@@ -35,7 +35,6 @@ const Footer = ({ commitHash, buildDate, locale = "en" }: FooterProps) => {
 	const navLinks = (
 		[
 			{ name: t.blog, url: "/blog" },
-			{ name: t.projects, url: "/projects", feature: "projects" },
 			{ name: t.reading, url: "/reading", feature: "reading" },
 			{ name: t.now, url: "/now" },
 			{ name: t.uses, url: "/uses" },

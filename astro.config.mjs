@@ -26,7 +26,6 @@ export default defineConfig({
     sitemap({
       // Drop disabled sections from the sitemap (see src/config/features.ts)
       filter: (page) =>
-        (features.projects || !page.includes("/projects")) &&
         (features.reading || !page.includes("/reading")) &&
         (features.sponsor || !page.includes("/sponsor")) &&
         (features.meet || !page.includes("/meet")),
